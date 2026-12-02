@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="An interactive visual guide to derivatives, tangent lines, and rates of change.">
+  <title>Differentiation Visualizer — Understanding Derivatives Visually</title>
+  <link rel="preconnect" href="https://cdn.plot.ly">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Differentiation Visualizer home">
+      <span class="brand-mark" aria-hidden="true">d<span>/</span>dx</span>
+      <span>VISUAL<span class="brand-light">CALC</span></span>
+    </a>
+    <span class="course-tag">ENGINEERING MATHEMATICS · MODULE 01</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THE CALCULUS PLAYGROUND</p>
+        <h1>Differentiation,<br><span>seen differently.</span></h1>
+        <p class="intro-text">Move along a curve. Watch its tangent respond. Discover how a single number describes the way a function changes at one precise instant.</p>
+        <a class="scroll-link" href="#explorer">Start exploring <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro-equation" aria-label="The derivative is the limit of the difference quotient">
+        <span class="equation-label">THE CENTRAL IDEA</span>
+        <div class="hero-equation">f′(a) <span class="eq-equals">=</span> <span class="frac"><span>f(a + h) − f(a)</span><span>h</span></span></div>
+        <div class="limit-note"><span>lim</span><sub>h → 0</sub><span class="limit-caption">shrink the interval to a point</span></div>
+        <div class="equation-rule"></div>
+        <p>Average change, zoomed in<br>until it becomes instantaneous.</p>
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+      </div>
+    </section>
+
+    <section class="explorer-section" id="explorer">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 — INTERACTIVE EXPLORER</p>
+          <h2>Follow the curve</h2>
+        </div>
+        <p class="section-aside">Choose a function, then move the point.<br>The mathematics updates as you explore.</p>
+      </div>
+
+      <div class="dashboard">
+        <aside class="control-panel">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div><h3>Set up your curve</h3><p>Choose a function to investigate</p></div>
+          </div>
+
+          <label class="control-label" for="function-select">FUNCTION</label>
+          <select id="function-select" class="function-select">
+            <option value="square">f(x) = x²</option>
+            <option value="cube">f(x) = x³</option>
+            <option value="sin">f(x) = sin(x)</option>
+            <option value="cos">f(x) = cos(x)</option>
+            <option value="exp">f(x) = eˣ</option>
+            <option value="linear">f(x) = 2x + 3</option>
+          </select>
+
+          <div class="control-block">
+            <div class="control-row">
+              <label class="control-label" for="point-slider">POINT ON CURVE <span class="math-inline">a</span></label>
+              <output id="point-output" class="value-chip" for="point-slider">0.00</output>
+            </div>
+            <input id="point-slider" type="range" min="-4" max="4" step="0.01" value="1" aria-label="Move point P along the curve">
+            <div class="range-ends"><span id="domain-min">−4</span><span>drag to move P</span><span id="domain-max">4</span></div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-row">
+              <label class="control-label" for="h-slider">HORIZONTAL STEP <span class="math-inline">h</span></label>
+              <output id="h-output" class="value-chip" for="h-slider">1.00</output>
+            </div>
+            <input id="h-slider" type="range" min="0.05" max="2" step="0.01" value="1" aria-label="Change the horizontal distance h from P to Q">
+            <div class="range-ends"><span>0.05</span><span>smaller h → closer to tangent</span><span>2.00</span></div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-control"><span class="toggle-label"><span class="legend-line tangent-legend"></span>Tangent line</span><input id="tangent-toggle" type="checkbox" checked><span class="switch"></span></label>
+            <label class="toggle-control"><span class="toggle-label"><span class="legend-line secant-legend"></span>Secant line</span><input id="secant-toggle" type="checkbox" checked><span class="switch"></span></label>
+            <label class="toggle-control"><span class="toggle-label"><span class="legend-dot derivative-legend"></span>Derivative graph</span><input id="derivative-toggle" type="checkbox" checked><span class="switch"></span></label>
+          </div>
+
+          <div class="button-row">
+            <button type="button" id="play-button" class="button button-primary"><span class="play-icon" aria-hidden="true">▶</span><span id="play-label">Animate h → 0</span></button>
+            <button type="button" id="reset-button" class="button button-secondary"><span aria-hidden="true">↺</span> Reset</button>
+          </div>
+          <p class="control-hint">Animation shrinks <span class="math-inline">h</span> to show the secant approaching the tangent.</p>
+        </aside>
+
+        <div class="visual-area">
+          <article class="chart-card function-card">
+            <div class="chart-header">
+              <div><span class="chart-kicker">THE FUNCTION</span><h3 id="function-title">f(x) = x²</h3></div>
+              <div class="chart-legend">
+                <span><i class="legend-swatch curve-swatch"></i> f(x)</span>
+                <span><i class="legend-swatch tangent-swatch"></i> tangent</span>
+                <span><i class="legend-swatch secant-swatch"></i> secant</span>
+              </div>
+            </div>
+            <div id="function-plot" class="plot" role="img" aria-label="Interactive graph of the selected function with point, tangent and secant lines"></div>
+            <div class="graph-explanation"><span class="explanation-icon">↗</span><p><strong>Read the slope:</strong> At P, the tangent just touches the curve. Its steepness is the instantaneous rate of change, <span class="math-inline">f′(a)</span>.</p></div>
+          </article>
+
+          <div class="readout-grid" aria-live="polite">
+            <article class="readout-card point-readout">
+              <span class="readout-label">POINT P · (a, f(a))</span>
+              <strong id="point-coordinate">(1.00, 1.00)</strong>
+              <span class="readout-caption">position on the curve</span>
+            </article>
+            <article class="readout-card slope-readout">
+              <span class="readout-label">INSTANTANEOUS SLOPE</span>
+              <strong id="slope-value">f′(a) = 2.00</strong>
+              <span class="readout-caption" id="behavior-label">Increasing · positive slope</span>
+            </article>
+            <article class="readout-card average-readout">
+              <span class="readout-label">AVERAGE RATE · P TO Q</span>
+              <strong id="average-value">2.00</strong>
+              <span class="readout-caption" id="distance-value">P–Q distance: 2.24 units</span>
+            </article>
+          </div>
+
+          <article id="derivative-card" class="chart-card derivative-card">
+            <div class="chart-header derivative-header">
+              <div><span class="chart-kicker">THE DERIVATIVE</span><h3 id="derivative-title">f′(x) = 2x</h3></div>
+              <span class="derivative-badge">slope at every x</span>
+            </div>
+            <div id="derivative-plot" class="plot derivative-plot" role="img" aria-label="Graph of the derivative with the current slope highlighted"></div>
+            <div class="graph-explanation"><span class="explanation-icon">◎</span><p><strong>Connect the graphs:</strong> The height of the derivative graph at <span class="math-inline">x = a</span> equals the slope of the original curve at P.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="concept-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 — READ THE SLOPE</p><h2>One number. A lot of meaning.</h2></div>
+        <p class="section-aside">The sign and size of the derivative<br>tell a story about the function.</p>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card positive-card"><span class="concept-icon">↗</span><div class="concept-title"><span class="sign-dot positive-dot"></span><h3>Positive derivative</h3></div><p><span class="math-inline">f′(a) &gt; 0</span> — the curve rises as you move right. The function is increasing at that point.</p><span class="mini-curve positive-curve" aria-hidden="true"></span></article>
+        <article class="concept-card negative-card"><span class="concept-icon">↘</span><div class="concept-title"><span class="sign-dot negative-dot"></span><h3>Negative derivative</h3></div><p><span class="math-inline">f′(a) &lt; 0</span> — the curve falls as you move right. The function is decreasing at that point.</p><span class="mini-curve negative-curve" aria-hidden="true"></span></article>
+        <article class="concept-card zero-card"><span class="concept-icon">→</span><div class="concept-title"><span class="sign-dot zero-dot"></span><h3>Zero derivative</h3></div><p><span class="math-inline">f′(a) = 0</span> — the tangent is horizontal. This can happen at a local maximum or minimum.</p><span class="mini-curve zero-curve" aria-hidden="true"></span></article>
+        <article class="concept-card undefined-card"><span class="concept-icon">⌁</span><div class="concept-title"><span class="sign-dot undefined-dot"></span><h3>Derivative undefined</h3></div><p>A sharp corner, cusp, vertical tangent, or discontinuity can prevent a single tangent slope. For example, <span class="math-inline">|x|</span> has no derivative at <span class="math-inline">x = 0</span>.</p><span class="mini-curve corner-curve" aria-hidden="true"></span></article>
+      </div>
+      <div class="extrema-note"><span class="extrema-symbol">↕</span><p><strong>At a smooth local maximum or minimum, the derivative is zero.</strong> But a zero derivative does not always mean an extremum: for <span class="math-inline">f(x) = x³</span>, the slope is zero at 0 even though the curve keeps increasing.</p></div>
+    </section>
+
+    <section class="try-section">
+      <div class="try-heading">
+        <div><p class="eyebrow">03 — YOUR TURN</p><h2>Try it yourself</h2><p class="try-subtitle">A quick check-in. Choose an answer for instant feedback.</p></div>
+        <div class="quiz-stamp" aria-hidden="true"><span>THINK</span><strong>∴</strong><span>EXPLORE</span></div>
+      </div>
+      <div class="quiz-grid">
+        <article class="quiz-card"><span class="question-number">01</span><p>What happens to the tangent slope as <span class="math-inline">x</span> increases for <span class="math-inline">f(x) = x²</span>?</p><label class="sr-only" for="answer-one">Answer question one</label><select id="answer-one" class="answer-select"><option value="">Choose an answer…</option><option value="increases">It increases</option><option value="decreases">It decreases</option><option value="constant">It stays constant</option></select><p class="feedback" id="feedback-one" aria-live="polite"></p></article>
+        <article class="quiz-card"><span class="question-number">02</span><p>At what point does the derivative of <span class="math-inline">f(x) = x²</span> become zero?</p><label class="sr-only" for="answer-two">Answer question two</label><select id="answer-two" class="answer-select"><option value="">Choose an answer…</option><option value="zero">At x = 0</option><option value="one">At x = 1</option><option value="never">It is never zero</option></select><p class="feedback" id="feedback-two" aria-live="polite"></p></article>
+        <article class="quiz-card"><span class="question-number">03</span><p>What does a negative derivative indicate?</p><label class="sr-only" for="answer-three">Answer question three</label><select id="answer-three" class="answer-select"><option value="">Choose an answer…</option><option value="decreasing">The function is decreasing</option><option value="increasing">The function is increasing</option><option value="flat">The tangent is horizontal</option></select><p class="feedback" id="feedback-three" aria-live="polite"></p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">d<span>/</span>dx</span><span>VISUAL<span class="brand-light">CALC</span></span></a><p>Understand the change. See the mathematics.</p><span class="footer-course">A visual introduction to calculus</span></footer>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
